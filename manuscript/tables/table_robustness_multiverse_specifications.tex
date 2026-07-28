@@ -1,4 +1,8 @@
-\begin{longtable}{llllllll}
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{1pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.1125\linewidth}>{\raggedright\arraybackslash}p{0.1125\linewidth}>{\raggedright\arraybackslash}p{0.1125\linewidth}>{\raggedright\arraybackslash}p{0.1125\linewidth}>{\raggedright\arraybackslash}p{0.1125\linewidth}>{\raggedright\arraybackslash}p{0.1125\linewidth}>{\raggedright\arraybackslash}p{0.1125\linewidth}>{\raggedright\arraybackslash}p{0.1125\linewidth}@{}}
 \caption{Specification-curve (multiverse) grid: below-p10 and above-p90 perinatal mortality rate ratios for every combination of gestational-age window, weight-band width, minimum cell denominator, and fetal denominator definition.}\label{tab:robustness_multiverse_specifications}\\
 \toprule
 ga window & band width g & min denominator & fetal denominator & infant below p10 rr & infant above p90 rr & fetal below p10 rr & fetal above p90 rr \\
@@ -211,3 +215,4 @@ ga window & band width g & min denominator & fetal denominator & infant below p1
 28-40 & 500 & 200 & delivery\_based & 2.794 & 1.102 & 3.326 & 1.277 \\
 28-40 & 500 & 200 & live\_births\_only & 2.794 & 1.102 & 3.139 & 1.276 \\
 \end{longtable}
+\endgroup

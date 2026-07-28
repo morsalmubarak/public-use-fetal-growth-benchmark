@@ -177,9 +177,15 @@ def _fmt(value: object, float_format: str) -> str:
 
 def dataframe_to_longtable(df: pd.DataFrame, caption: str, label: str, float_format: str = "%.4f") -> str:
     cols = list(df.columns)
-    align = "l" * len(cols)
+    ncol = max(len(cols), 1)
+    colw = 0.90 / ncol
+    align = "@{}" + (">{\\raggedright\\arraybackslash}p{%.4f\\linewidth}" % colw) * ncol + "@{}"
     header = " & ".join(_latex_escape(c.replace("_", " ")) for c in cols) + " \\\\"
     lines = [
+        "\\begingroup",
+        "\\scriptsize",
+        "\\setlength{\\tabcolsep}{1pt}",
+        "\\renewcommand{\\arraystretch}{1.15}",
         "\\begin{longtable}{%s}" % align,
         "\\caption{%s}\\label{%s}\\\\" % (_latex_escape(caption), label),
         "\\toprule",
@@ -196,6 +202,7 @@ def dataframe_to_longtable(df: pd.DataFrame, caption: str, label: str, float_for
     for _, row in df.iterrows():
         lines.append(" & ".join(_fmt(row[c], float_format) for c in cols) + " \\\\")
     lines.append("\\end{longtable}")
+    lines.append("\\endgroup")
     return "\n".join(lines)
 
 

@@ -1,4 +1,8 @@
-\begin{longtable}{llllll}
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{1pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.1500\linewidth}>{\raggedright\arraybackslash}p{0.1500\linewidth}>{\raggedright\arraybackslash}p{0.1500\linewidth}>{\raggedright\arraybackslash}p{0.1500\linewidth}>{\raggedright\arraybackslash}p{0.1500\linewidth}>{\raggedright\arraybackslash}p{0.1500\linewidth}@{}}
 \caption{Weighted AUC of the log-cubic residual and BCA residual mortality models within gestational-age segments. This isolates whether the BCA residual ranks risk differently from the log-cubic residual in the preterm and late/post-term tails.}\label{tab:bca_tail_discrimination}\\
 \toprule
 outcome & ga segment & n cells & log residual auc & bca residual auc & bca minus log auc \\
@@ -19,3 +23,4 @@ Fetal death & Term 32-37 & 2872 & 0.78818 & 0.78804 & -0.00013 \\
 Fetal death & Late/post-term 38-42 & 2691 & 0.65210 & 0.65148 & -0.00061 \\
 Fetal death & All 24-42 & 7007 & 0.88396 & 0.88382 & -0.00015 \\
 \end{longtable}
+\endgroup

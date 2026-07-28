@@ -1,4 +1,8 @@
-\begin{longtable}{llllll}
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{1pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.1500\linewidth}>{\raggedright\arraybackslash}p{0.1500\linewidth}>{\raggedright\arraybackslash}p{0.1500\linewidth}>{\raggedright\arraybackslash}p{0.1500\linewidth}>{\raggedright\arraybackslash}p{0.1500\linewidth}>{\raggedright\arraybackslash}p{0.1500\linewidth}@{}}
 \caption{Cause-group-specific perinatal mortality rates (per 1000) by empirical birthweight-for-gestational-age growth zone, gestational weeks 24-42. Death counts are deterministic tallies of NCHS linked-infant-death and fetal-death records mapped to ICD-10-based cause groups.}\label{tab:cause_group_zone_rates}\\
 \toprule
 endpoint & growth zone & cause group & deaths & zone denominator & rate per 1000 \\
@@ -77,3 +81,4 @@ Fetal death & Empirical p10-p90 & Placental/cord/membrane & 20513 & 27289296.000
 Fetal death & Empirical p10-p90 & Prematurity/growth-related & 813 & 27289296.0000 & 0.0298 \\
 Fetal death & Empirical p10-p90 & Unspecified/ill-defined & 27510 & 27289296.0000 & 1.0081 \\
 \end{longtable}
+\endgroup

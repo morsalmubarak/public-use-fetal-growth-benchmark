@@ -1,4 +1,8 @@
-\begin{longtable}{llllll}
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{1pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.1500\linewidth}>{\raggedright\arraybackslash}p{0.1500\linewidth}>{\raggedright\arraybackslash}p{0.1500\linewidth}>{\raggedright\arraybackslash}p{0.1500\linewidth}>{\raggedright\arraybackslash}p{0.1500\linewidth}>{\raggedright\arraybackslash}p{0.1500\linewidth}@{}}
 \caption{Difference between the BCA and log-cubic expected-weight curves by completed week and sex. Non-zero structured differences at the gestational-age extremes show the BCA curve is not a linear reparameterization of the log-cubic baseline.}\label{tab:bca_tail_divergence}\\
 \toprule
 sex & ga week & logcubic expected g & bca expected g & bca minus logcubic g & bca minus logcubic pct \\
@@ -73,3 +77,4 @@ Male & 45 & 3443.628 & 3961.567 & 517.939 & 15.041 \\
 Male & 46 & 3229.532 & 4003.236 & 773.704 & 23.957 \\
 Male & 47 & 2966.399 & 4039.442 & 1073.043 & 36.173 \\
 \end{longtable}
+\endgroup

@@ -1,4 +1,8 @@
-\begin{longtable}{lllll}
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{1pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.1800\linewidth}>{\raggedright\arraybackslash}p{0.1800\linewidth}>{\raggedright\arraybackslash}p{0.1800\linewidth}>{\raggedright\arraybackslash}p{0.1800\linewidth}>{\raggedright\arraybackslash}p{0.1800\linewidth}@{}}
 \caption{Coverage check: total cause-attributed deaths (weeks 24-42) versus the growth-mortality surface death totals, confirming the cause re-parse reconciles with the primary surfaces.}\label{tab:cause_cell_coverage}\\
 \toprule
 endpoint & cause parsed deaths 24 42wk & surface deaths 24 42wk & coverage fraction & n cause cells \\
@@ -13,3 +17,4 @@ endpoint & cause parsed deaths 24 42wk & surface deaths 24 42wk & coverage fract
 Cohort infant death & 105102.0000 & 105102.0000 & 1.0000 & 69878.0000 \\
 Fetal death & 109136.0000 & 109136.0000 & 1.0000 & 86789.0000 \\
 \end{longtable}
+\endgroup

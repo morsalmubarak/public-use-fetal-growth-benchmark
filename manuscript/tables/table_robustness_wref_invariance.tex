@@ -1,4 +1,8 @@
-\begin{longtable}{lllllll}
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{1pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.1286\linewidth}>{\raggedright\arraybackslash}p{0.1286\linewidth}>{\raggedright\arraybackslash}p{0.1286\linewidth}>{\raggedright\arraybackslash}p{0.1286\linewidth}>{\raggedright\arraybackslash}p{0.1286\linewidth}>{\raggedright\arraybackslash}p{0.1286\linewidth}>{\raggedright\arraybackslash}p{0.1286\linewidth}@{}}
 \caption{BCA biomass reference (W\_REF) reparameterization invariance: the expected-size curve fit (RMSE, MAPE) is unchanged across W\_REF values, confirming W\_REF is a scaling convention rather than a free determinant of fit.}\label{tab:robustness_wref_invariance}\\
 \toprule
 sex & n w ref values & w ref range g & rmse g min & rmse g max & rmse g spread & mape percent spread \\
@@ -13,3 +17,4 @@ sex & n w ref values & w ref range g & rmse g min & rmse g max & rmse g spread &
 Female & 5 & 3000-4000 & 13.7477 & 13.7477 & 0.0000 & 0.0000 \\
 Male & 5 & 3000-4000 & 14.9629 & 14.9629 & 0.0000 & 0.0000 \\
 \end{longtable}
+\endgroup

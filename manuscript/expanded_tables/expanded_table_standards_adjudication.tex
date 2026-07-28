@@ -1,4 +1,8 @@
-\begin{longtable}{lllll}
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{1pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.1800\linewidth}>{\raggedright\arraybackslash}p{0.1800\linewidth}>{\raggedright\arraybackslash}p{0.1800\linewidth}>{\raggedright\arraybackslash}p{0.1800\linewidth}>{\raggedright\arraybackslash}p{0.1800\linewidth}@{}}
 \caption{Growth-standard adjudication by out-of-sample mortality discrimination. Each standard's relative size-for-gestational-age deviation is entered (with its absolute value, plus GA and GA\textasciicircum{}2) into a common grouped-binomial model trained on early years and validated on later years; the reported weighted AUC measures how well each standard ranks perinatal mortality.}\label{tab:standards_adjudication}\\
 \toprule
 comparison & outcome & standard & validation weighted auc & n validation cells \\
@@ -21,3 +25,4 @@ Population vs customized (NH White + NH Black cells) & Cohort infant death & Cus
 Population vs customized (NH White + NH Black cells) & Fetal death & Population (sex-specific) & 0.8761 & 3076 \\
 Population vs customized (NH White + NH Black cells) & Fetal death & Customized (sex + maternal race) & 0.8762 & 3076 \\
 \end{longtable}
+\endgroup

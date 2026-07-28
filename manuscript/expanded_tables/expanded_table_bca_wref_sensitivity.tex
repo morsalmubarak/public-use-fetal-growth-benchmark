@@ -1,4 +1,8 @@
-\begin{longtable}{llllllll}
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{1pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.1125\linewidth}>{\raggedright\arraybackslash}p{0.1125\linewidth}>{\raggedright\arraybackslash}p{0.1125\linewidth}>{\raggedright\arraybackslash}p{0.1125\linewidth}>{\raggedright\arraybackslash}p{0.1125\linewidth}>{\raggedright\arraybackslash}p{0.1125\linewidth}>{\raggedright\arraybackslash}p{0.1125\linewidth}>{\raggedright\arraybackslash}p{0.1125\linewidth}@{}}
 \caption{BCA proxy-equation fit across a grid of W\_REF scaling constants. Stable RMSE and MAPE across W\_REF demonstrate that the 3500 g denominator is a scaling convention absorbed by the fitted gestational-age offset, not a tuned biological constant.}\label{tab:bca_wref_sensitivity}\\
 \toprule
 sex & w ref g & bca a & bca b & bca c weeks & bca t0 weeks & rmse g & mape percent \\
@@ -21,3 +25,4 @@ Male & 3500.0000 & 0.3342 & 6.1705 & 5.8179 & 39.2396 & 14.9629 & 0.4413 \\
 Male & 3750.0000 & 0.1868 & 6.1705 & 5.8179 & 41.5422 & 14.9629 & 0.4413 \\
 Male & 4000.0000 & 0.0822 & 6.1705 & 5.8179 & 45.9169 & 14.9629 & 0.4413 \\
 \end{longtable}
+\endgroup
