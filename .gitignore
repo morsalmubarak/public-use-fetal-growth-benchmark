@@ -1,0 +1,38 @@
+.cache/
+data/raw/**/*.zip
+data/raw/**/*.txt
+data/raw/**/*.tsv
+data/raw/**/*.csv
+data/raw/**/*.xlsx
+data/raw/**/*.xls
+data/raw/**/*.docx
+data/raw/**/*.pdf
+data/raw/**/*.tif
+data/raw/**/*.html
+data/processed/
+outputs/
+docs/source_pdfs/
+docs/project_guidance/
+docs/provenance/extracted_codebooks/
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+deliverables/
+deliverables/*.zip
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc
+
+# Personal reference material (not part of the project; must never be published)
+Research LE/
+"Research LE"/
+
+# expanded_report.tex is an auto-generated near-duplicate of main.tex; keep it out of the repo.
+manuscript/expanded_report.tex
+
+# Local deliverables snapshot (contains the withheld manuscript; do NOT publish)
+New Work 2026-07-11/

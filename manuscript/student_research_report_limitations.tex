@@ -1,0 +1,61 @@
+% ---------------------------------------------------------------------------
+% Student research-competition narrative version (SEPARATE from main.tex).
+% This file is NOT the peer-review manuscript. It holds competition-tuned
+% prose so the journal submission (main.tex) and the competition report stay
+% formatted for their distinct audiences. Keep all numbers identical to
+% main.tex; only voice, framing, and structure differ.
+% ---------------------------------------------------------------------------
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\usepackage{setspace}
+\onehalfspacing
+\title{Methodological Justification: Aggregate-Cell Design\\(Research-Competition Narrative Version)}
+\author{Morsal Mubarak}
+\date{\today}
+\begin{document}
+\maketitle
+
+\section*{Limitation and Design Rationale: Aggregate Cells Versus Individual-Level Microdata}
+
+This study models perinatal mortality at the level of harmonized aggregate
+cells defined by calendar year, infant sex, completed gestational week, and
+100\,g birthweight band, rather than at the level of individual birth records
+carrying maternal covariates such as body-mass index, parity, and educational
+attainment. This is a deliberate methodological trade-off, not a
+data-availability accident. By aggregating the complete national enumeration of
+births, linked infant deaths, and fetal deaths into stable cells, the design
+maximizes statistical power for rare-event mortality surfaces and yields
+precise, fully reproducible estimates across the entire
+birthweight-for-gestational-age distribution---including its sparsely populated
+tails, where individual-level subsamples are routinely underpowered and where
+the most policy-relevant signals (extreme prematurity, macrosomia, hydrops)
+reside.
+
+The corresponding limitation is stated without qualification: because
+individual covariates are not observed, the model cannot adjust for measured
+confounders, and the disparity findings are therefore quantifications of
+population-level structure rather than causal effect estimates. This boundary
+is built into how the results are framed. The Black--White Kitagawa
+decomposition is presented as evidence of \emph{where} the gap is
+concentrated---predominantly within equivalent growth strata
+(84.3\% of the cohort infant mortality gap is within-zone, against a
+Black--White rate ratio of 1.99)---not as a claim about its causal mechanism.
+Interpreted this way, the aggregate result is informative precisely because it
+localizes disparity to zone-specific risk at equivalent growth status rather
+than to differential growth restriction, a structural observation that an
+underpowered, covariate-rich subsample could not have established at national
+scale.
+
+The aggregate benchmark and individual-level covariate modeling are best
+understood as complementary rather than competing. The aggregate design
+contributes a reproducible, completely enumerated macro-level scaffold that
+identifies where mortality risk and disparity are structured across the growth
+distribution; individual-level adjustment---appropriate for a subsequent
+analysis using restricted-use microdata with maternal covariates---is the
+necessary next step for estimating adjusted, potentially causal associations.
+Positioning the present work as the first stage of that program is consistent
+with its stated contribution: a transparent, auditable national benchmark on
+which covariate-adjusted models can later be built.
+
+\end{document}
