@@ -116,6 +116,7 @@ python3 scripts/run_robustness_multiverse.py        # 200-specification robustne
 python3 scripts/run_fetuses_at_risk.py              # fetuses-at-risk sensitivity
 python3 scripts/run_inference_tests.py              # inference / bootstrap tests
 python3 scripts/run_bca_diagnostics.py              # BCA proxy diagnostics
+python3 scripts/run_race_adjusted_sensitivity.py    # race-adjusted growth-zone sensitivity
 
 # Audit trail, claim verification, manifest, and verification report.
 python3 scripts/convert_audit_trail_to_latex.py

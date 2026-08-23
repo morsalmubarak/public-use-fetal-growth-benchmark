@@ -1,0 +1,62 @@
+name: Keep Streamlit dashboard awake
+
+# Streamlit Community Cloud idles apps after a period of no traffic. This
+# scheduled job opens the dashboard in a real headless browser (a plain HTTP
+# GET does not count as app traffic because no websocket session is created),
+# clicks the wake-up button if the app is asleep, and holds the session briefly
+# so the app registers activity.
+#
+# Notes:
+# - The app must be set to PUBLIC in share.streamlit.io (Settings -> Sharing);
+#   a private app redirects to a login page and cannot be woken by this job.
+# - GitHub disables scheduled workflows in repositories with no activity for
+#   60 days; any push re-enables them.
+
+on:
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install headless browser
+        run: |
+          pip install --quiet playwright
+          playwright install --with-deps chromium
+      - name: Visit dashboard and wake if asleep
+        run: |
+          python - <<'PY'
+          import re, sys, time
+          from playwright.sync_api import sync_playwright
+
+          URL = "https://public-use-fetal-growth-benchmark-mchf4ynlunqxyguja4viy3.streamlit.app/"
+          with sync_playwright() as pw:
+              browser = pw.chromium.launch()
+              page = browser.new_page()
+              page.goto(URL, wait_until="domcontentloaded", timeout=60000)
+              page.wait_for_timeout(8000)
+              if "/-/login" in page.url:
+                  print("BLOCKED: app redirected to login -- it is set to private. "
+                        "Set the app to public in share.streamlit.io (Settings -> Sharing).")
+                  browser.close()
+                  sys.exit(0)
+              try:
+                  button = page.get_by_role(
+                      "button", name=re.compile(r"wake|back up|get this app", re.I))
+                  if button.count() > 0:
+                      print("App is asleep; clicking wake button...")
+                      button.first.click()
+              except Exception as exc:
+                  print(f"No wake button interaction needed/possible: {exc}")
+              page.wait_for_timeout(60000)
+              print(f"Final URL: {page.url}")
+              print(f"Title: {page.title()}")
+              browser.close()
+          print("Keep-alive visit completed.")
+          PY

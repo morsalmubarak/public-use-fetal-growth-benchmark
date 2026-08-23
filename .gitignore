@@ -36,3 +36,13 @@ manuscript/expanded_report.tex
 
 # Local deliverables snapshot (contains the withheld manuscript; do NOT publish)
 New Work 2026-07-11/
+
+# Competition submission material (not part of the public release)
+JYEM/
+
+# Journal-submission materials are kept local only; the public repo carries the
+# project itself (code, data pipeline, manuscript, provenance), not submissions.
+docs/response_to_editor.md
+docs/response_to_scirep.md
+docs/cover_letter.md
+docs/journal_targeting.md

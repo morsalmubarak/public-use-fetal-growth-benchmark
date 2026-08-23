@@ -352,7 +352,7 @@ def main(force: bool = False) -> None:
         "counts are deterministic tallies of NCHS linked-infant-death and fetal-death "
         "records mapped to ICD-10-based cause groups.",
         "tab:cause_group_zone_rates",
-        float_format="%.4f",
+        float_format="%.2f",
         also_app_data="cause_group_zone_rates.csv",
     )
     write_table(
@@ -363,7 +363,7 @@ def main(force: bool = False) -> None:
         "cause-group rate; pct_of_zone_excess is each group's share of the total "
         "zone excess.",
         "tab:cause_excess_decomposition",
-        float_format="%.4f",
+        float_format="%.2f",
         also_app_data="cause_excess_decomposition.csv",
     )
     write_table(
@@ -373,7 +373,7 @@ def main(force: bool = False) -> None:
         "growth-mortality surface death totals, confirming the cause re-parse "
         "reconciles with the primary surfaces.",
         "tab:cause_cell_coverage",
-        float_format="%.4f",
+        float_format="%.2f",
     )
 
     fig_path = plot_decomposition(decomp)

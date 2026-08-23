@@ -240,7 +240,7 @@ def main(force: bool = False) -> None:
         "distribution across empirical growth zones) and a zone-specific-risk component "
         "(different mortality within the same zone), gestational weeks 24-42.",
         "tab:disparity_kitagawa_summary",
-        float_format="%.4f",
+        float_format="%.2f",
         also_app_data="disparity_kitagawa_summary.csv",
     )
     write_table(
@@ -249,7 +249,7 @@ def main(force: bool = False) -> None:
         "Per-growth-zone contributions to the Black-White perinatal mortality gap, with "
         "race-specific zone shares and zone-specific mortality rates.",
         "tab:disparity_kitagawa_by_zone",
-        float_format="%.4f",
+        float_format="%.2f",
         also_app_data="disparity_kitagawa_by_zone.csv",
     )
 

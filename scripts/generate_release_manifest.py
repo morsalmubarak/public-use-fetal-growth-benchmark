@@ -42,8 +42,6 @@ INCLUDE_FILES = [
     "docs/WONDER_EXPORTS.md",
     "docs/analysis_plan.md",
     "docs/strobe_record_checklist.md",
-    "docs/cover_letter.md",
-    "docs/journal_targeting.md",
     "docs/extended_data_acquisition.md",
     "docs/external_validation_plan.md",
     "docs/auditor_quick_start.md",

@@ -206,9 +206,29 @@ def check_manifest_hashes() -> list[str]:
     return errors
 
 
+MIRROR_PAIRS = [
+    ("manuscript/main.tex", "docs/manuscript/main.tex"),
+    ("manuscript/supplement.tex", "docs/manuscript/supplement.tex"),
+    ("manuscript/references.bib", "docs/manuscript/references.bib"),
+]
+
+
+def check_mirror_equality() -> list[str]:
+    errors = []
+    for src, dst in MIRROR_PAIRS:
+        a, b = ROOT / src, ROOT / dst
+        if not a.exists() or not b.exists():
+            errors.append(f"mirror pair missing: {src} / {dst}")
+            continue
+        if a.read_bytes() != b.read_bytes():
+            errors.append(f"mirror drift: {dst} does not match {src}")
+    return errors
+
+
 def main() -> int:
     errors = []
     errors.extend(check_required(REQUIRED_FILES))
+    errors.extend(check_mirror_equality())
     errors.extend(check_required(REQUIRED_APP_DATA))
     errors.extend(check_required(REQUIRED_APP_ASSETS))
     errors.extend(check_manifest())

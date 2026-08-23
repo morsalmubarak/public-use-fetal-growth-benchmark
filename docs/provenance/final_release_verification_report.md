@@ -1,6 +1,6 @@
 # Final Release Verification Report
 
-Prepared: 2026-07-28
+Prepared: 2026-08-22
 
 ## Purpose
 
@@ -13,7 +13,7 @@ or dashboard deployment receipts.
 ## Verification Summary
 
 - Public release validator: pass.
-- Public release manifest rows: 241.
+- Public release manifest rows: 246.
 - Public release manifest SHA-256 verification: included in validator.
 - Final verification report hash policy: not listed in the release manifest to avoid circular hashing.
 - Required source files missing from current local folder: 0.

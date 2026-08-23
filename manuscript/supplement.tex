@@ -16,6 +16,24 @@
 \begin{document}
 \maketitle
 
+\section{BCA Candidate-Equation Details}
+The candidate growth equation evaluated in the main text's demonstration is the
+BCA proxy, defined through the dimensionless biomass proxy $N^*=W/3500\,\mathrm{g}$,
+where $W$ is birthweight or delivery weight in grams. The 3500-g denominator is a
+fixed scaling convention near typical term birthweight; it is not treated as a
+biological constant. The proxy uses the mitotic fraction equation $m=a^{(N^*)^b}$,
+the growth equation $dN^*/dt=(\ln 2/c)N^*a^{(N^*)^b}$, and the integrated age-size form
+\[
+t(N^*) = t_0 + \frac{c}{b\ln 2}\left(\mathrm{Ei}\left[\eta (N^*)^b\right]-\mathrm{Ei}\left[\eta\right]\right), \quad \eta=-\ln(a).
+\]
+Here $a$ is raised to the power $(N^*)^b$; it is not multiplied by $(N^*)^b$.
+Parameters were fit separately by sex, and the integrated equation was inverted
+numerically to obtain the expected weight at each completed gestational week; the
+fitted offset $t_0$ absorbs the gestational-age origin and the public-data scaling
+convention. The fitted parameters appear in the BCA proxy-parameter table below.
+The framework is available only as preprints and is used strictly as a candidate
+equation for the benchmarking demonstration.
+
 \section{Supplementary Tables}
 \input{tables/table_data_inventory.tex}
 \input{tables/table_wonder_export_inventory.tex}
@@ -29,8 +47,12 @@
 \input{tables/table_temporal_train_curve_sensitivity.tex}
 \input{tables/table_leave_one_year_out_validation.tex}
 \input{tables/table_temporal_decision_curve.tex}
+\input{tables/table_zone_endpoint_interaction.tex}
+\input{tables/table_ratio_of_rate_ratios.tex}
+\input{tables/table_auc_difference_bootstrap.tex}
 \input{tables/table_year_fixed_effect_sensitivity.tex}
 \input{tables/table_reporting_checklist.tex}
+\input{tables/table_strobe_item_checklist.tex}
 \input{tables/table_infant_endpoint_comparison.tex}
 \input{tables/table_infant_period_weight_sensitivity.tex}
 \input{tables/table_residual_bins.tex}
@@ -46,6 +68,7 @@
 \input{tables/table_cause_group_zone_rates.tex}
 \input{tables/table_cause_cell_coverage.tex}
 \input{tables/table_disparity_kitagawa_by_zone.tex}
+\input{tables/table_race_adjusted_zone_models.tex}
 \input{tables/table_covid_period_zone_rate_ratios.tex}
 \input{tables/table_covid_shift_tests.tex}
 \input{tables/table_covid_transportability_auc.tex}
@@ -101,6 +124,12 @@ The stage-1 WONDER analysis is regenerated with:
 \begin{verbatim}
 python3 scripts/run_wonder_analysis.py
 \end{verbatim}
+The race-adjusted sensitivity table is regenerated with:
+\begin{verbatim}
+python3 scripts/run_race_adjusted_sensitivity.py
+\end{verbatim}
+The full ordered regeneration sequence for every sub-analysis is listed in the
+repository README.
 ZIP integrity is checked with:
 \begin{verbatim}
 python3 scripts/check_zip_integrity.py
