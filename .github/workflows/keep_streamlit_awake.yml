@@ -3,18 +3,22 @@ name: Keep Streamlit dashboard awake
 # Streamlit Community Cloud idles apps after a period of no traffic. This
 # scheduled job opens the dashboard in a real headless browser (a plain HTTP
 # GET does not count as app traffic because no websocket session is created),
-# clicks the wake-up button if the app is asleep, and holds the session briefly
-# so the app registers activity.
+# clicks the wake-up button if the app is asleep, and holds the session so the
+# app registers real activity.
 #
 # Notes:
-# - The app must be set to PUBLIC in share.streamlit.io (Settings -> Sharing);
-#   a private app redirects to a login page and cannot be woken by this job.
+# - The app MUST be set to PUBLIC in share.streamlit.io (Settings -> Sharing).
+#   A private app redirects anonymous visitors (including this job) to a login
+#   page, so it cannot be kept awake. This job FAILS loudly in that case rather
+#   than reporting a hollow success, so the repository owner is notified.
 # - GitHub disables scheduled workflows in repositories with no activity for
 #   60 days; any push re-enables them.
+# - Public repositories get unlimited GitHub Actions minutes, so the 3-hourly
+#   cadence below is free.
 
 on:
   schedule:
-    - cron: "23 */6 * * *"
+    - cron: "23 */3 * * *"
   workflow_dispatch:
 
 jobs:
@@ -32,31 +36,54 @@ jobs:
       - name: Visit dashboard and wake if asleep
         run: |
           python - <<'PY'
-          import re, sys, time
+          import re, sys
           from playwright.sync_api import sync_playwright
 
           URL = "https://public-use-fetal-growth-benchmark-mchf4ynlunqxyguja4viy3.streamlit.app/"
+          LOGIN_MARKERS = ("/-/login", "/-/auth/app", "share.streamlit.io/-/auth")
+
           with sync_playwright() as pw:
               browser = pw.chromium.launch()
               page = browser.new_page()
               page.goto(URL, wait_until="domcontentloaded", timeout=60000)
               page.wait_for_timeout(8000)
-              if "/-/login" in page.url:
-                  print("BLOCKED: app redirected to login -- it is set to private. "
-                        "Set the app to public in share.streamlit.io (Settings -> Sharing).")
+
+              if any(marker in page.url for marker in LOGIN_MARKERS):
                   browser.close()
-                  sys.exit(0)
+                  sys.exit(
+                      "BLOCKED: the dashboard redirected to a Streamlit login page, so it is "
+                      "still set to PRIVATE. Anonymous visitors (reviewers, editors, and this "
+                      "keep-alive job) cannot reach it. Fix: share.streamlit.io -> this app -> "
+                      "Settings -> Sharing -> make the app public. Until then the app cannot be "
+                      "kept awake."
+                  )
+
+              woke = False
               try:
                   button = page.get_by_role(
                       "button", name=re.compile(r"wake|back up|get this app", re.I))
                   if button.count() > 0:
-                      print("App is asleep; clicking wake button...")
+                      print("App was asleep; clicking the wake button...")
                       button.first.click()
+                      woke = True
               except Exception as exc:
                   print(f"No wake button interaction needed/possible: {exc}")
-              page.wait_for_timeout(60000)
+
+              # Hold the websocket session open so the visit counts as real traffic.
+              page.wait_for_timeout(90000 if woke else 45000)
+
+              body = (page.inner_text("body") or "")[:4000]
               print(f"Final URL: {page.url}")
               print(f"Title: {page.title()}")
+
+              if any(marker in page.url for marker in LOGIN_MARKERS):
+                  browser.close()
+                  sys.exit("BLOCKED: ended on a login page; app is private.")
+
+              if re.search(r"gone to sleep|get this app back up", body, re.I):
+                  browser.close()
+                  sys.exit("FAILED: app still shows the sleep screen after the wake attempt.")
+
               browser.close()
-          print("Keep-alive visit completed.")
+          print("Keep-alive visit completed: dashboard reachable and awake.")
           PY
