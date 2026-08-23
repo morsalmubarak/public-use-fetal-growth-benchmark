@@ -24,6 +24,10 @@ REQUIRED_FILES = [
     "streamlit_app.py",
     ".streamlit/config.toml",
     "manuscript/main.tex",
+    "manuscript/manuscript.pdf",
+    "manuscript/supplement.pdf",
+    "docs/manuscript/manuscript.pdf",
+    "docs/manuscript/supplement.pdf",
     "manuscript/supplement.tex",
     "manuscript/references.bib",
     "docs/auditor_quick_start.md",
@@ -210,6 +214,8 @@ def check_manifest_hashes() -> list[str]:
 
 
 MIRROR_PAIRS = [
+    ("manuscript/manuscript.pdf", "docs/manuscript/manuscript.pdf"),
+    ("manuscript/supplement.pdf", "docs/manuscript/supplement.pdf"),
     ("manuscript/main.tex", "docs/manuscript/main.tex"),
     ("manuscript/supplement.tex", "docs/manuscript/supplement.tex"),
     ("manuscript/references.bib", "docs/manuscript/references.bib"),

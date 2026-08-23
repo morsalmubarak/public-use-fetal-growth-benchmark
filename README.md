@@ -25,8 +25,10 @@ They can be downloaded from the source manifest and regenerated locally.
 
 ## Main Files
 
-- `manuscript/main.tex`: formal manuscript and single main report.
-- `manuscript/supplement.tex`: supplementary tables, figures, and provenance.
+- `manuscript/manuscript.pdf`: the manuscript (compiled document).
+- `manuscript/supplement.pdf`: the supplementary file (compiled document).
+- `manuscript/main.tex`: LaTeX source of the manuscript.
+- `manuscript/supplement.tex`: LaTeX source of the supplement.
 - `docs/provenance/complete_analysis_audit_trail.md`: source-to-result audit
   trail.
 - `docs/provenance/public_release_manifest_20260603.csv`: SHA-256 manifest for

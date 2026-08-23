@@ -56,6 +56,8 @@ INCLUDE_FILES = [
     "docs/public_urls.json",
     "docs/manuscript/README.md",
     "docs/manuscript/main.tex",
+    "docs/manuscript/manuscript.pdf",
+    "docs/manuscript/supplement.pdf",
     "docs/manuscript/references.bib",
     "docs/manuscript/supplement.tex",
     "docs/provenance/complete_analysis_audit_trail.md",
