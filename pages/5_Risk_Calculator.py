@@ -141,7 +141,7 @@ with col2:
     # Risk vs birthweight curve for the chosen sex/GA.
     erow = expected_row(sex, ga)
     if erow is not None:
-        weights = np.arange(500, 5500, 50)
+        weights = np.arange(300, 6050, 50)
         fig = go.Figure()
         for outcome in ["Cohort infant death", "Fetal death"]:
             ys = [predict_per_1000(outcome, sex, ga, float(w)) for w in weights]

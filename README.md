@@ -117,6 +117,8 @@ python3 scripts/run_fetuses_at_risk.py              # fetuses-at-risk sensitivit
 python3 scripts/run_inference_tests.py              # inference / bootstrap tests
 python3 scripts/run_bca_diagnostics.py              # BCA proxy diagnostics
 python3 scripts/run_race_adjusted_sensitivity.py    # race-adjusted growth-zone sensitivity
+python3 scripts/build_risk_calculator.py            # calculator app_data extracts (coefficients, calibration)
+python3 scripts/build_static_app.py                 # always-on static dashboard + calculator (docs/app)
 
 # Audit trail, claim verification, manifest, and verification report.
 python3 scripts/convert_audit_trail_to_latex.py
@@ -153,6 +155,7 @@ python3 scripts/verify_final_packages.py
 |---------|-----|
 | GitHub repository | https://github.com/mubarsad012/public-use-fetal-growth-benchmark |
 | GitHub Pages audit portal | https://mubarsad012.github.io/public-use-fetal-growth-benchmark/ |
+| Always-on interactive dashboard + risk calculator (static) | https://mubarsad012.github.io/public-use-fetal-growth-benchmark/app/ |
 | Streamlit dashboard | https://public-use-fetal-growth-benchmark-mchf4ynlunqxyguja4viy3.streamlit.app/ |
 
 After deployment, record actual URLs and commit SHAs in

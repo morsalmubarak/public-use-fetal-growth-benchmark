@@ -377,7 +377,7 @@ def diabetes_label(pregest: str, gest: str) -> str:
 
 def hypertension_label(pre: str, gest: str, eclampsia: str = "N") -> str:
     if pre == "Y":
-        return "Prep pregnancy hypertension"
+        return "Pre-pregnancy hypertension"
     if gest == "Y":
         return "Gestational hypertension"
     if eclampsia == "Y":
@@ -1939,6 +1939,12 @@ def temporal_train_curve_sensitivity(frames: dict[str, pd.DataFrame]) -> pd.Data
 
 def covariate_rates(frames: dict[str, pd.DataFrame]) -> pd.DataFrame:
     births = frames["natality_cov"].copy()
+    # Normalize a legacy label present in older cached covariate parquets so the
+    # published tables read correctly without forcing a full raw re-parse.
+    _fix = {"Prep pregnancy hypertension": "Pre-pregnancy hypertension"}
+    for _frame in (births, frames["cohort_denominator_cov"], frames["cohort_infant_deaths_cov"], frames["fetal_cov"], frames["linked_infant_deaths_cov"]):
+        if "level" in _frame.columns:
+            _frame["level"] = _frame["level"].replace(_fix)
     infant_den_cov = frames["cohort_denominator_cov"].copy()
     infant = frames["cohort_infant_deaths_cov"].copy()
     fetal = frames["fetal_cov"].copy()

@@ -35,6 +35,8 @@ PYTHON_FILES = [
 ]
 
 REQUIRED_STATIC_LINKS = [
+    "docs/app/index.html",
+    "docs/app/calculator.html",
     "docs/manuscript/main.tex",
     "docs/manuscript/supplement.tex",
     "docs/provenance/public_audit_protocol.md",

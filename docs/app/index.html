@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fetal-Growth Benchmark — Interactive Dashboard (always-on)</title>
+<style>
+:root { --ink:#1b2430; --muted:#5b6675; --line:#d9dee5; --bg:#f6f8fa; --card:#ffffff;
+        --blue:#0b66c3; --green:#1a7f37; --amber:#9a6700; --teal:#0e7c86; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+       color:var(--ink); background:var(--bg); line-height:1.55; }
+.wrap { max-width:1100px; margin:0 auto; padding:0 20px 60px; }
+header.site { background:#10243d; color:#fff; padding:26px 20px 22px; }
+header.site h1 { margin:0 0 6px; font-size:1.45rem; }
+header.site p { margin:0; color:#c7d5e6; font-size:.95rem; max-width:900px; }
+nav.tabs { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 0; }
+nav.tabs a { color:#eaf2fb; text-decoration:none; font-size:.88rem; padding:6px 12px;
+             border:1px solid #3c5878; border-radius:999px; }
+nav.tabs a.active { background:#eaf2fb; color:#10243d; font-weight:600; }
+nav.tabs a:hover { background:#22405f; }
+.note { background:#eef4fb; border:1px solid #cfe0f3; border-radius:8px; padding:12px 16px;
+        font-size:.9rem; color:#25415e; margin:18px 0; }
+h2 { margin:34px 0 6px; font-size:1.15rem; }
+h2 + p.caption { margin:0 0 14px; color:var(--muted); font-size:.88rem; }
+.cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; margin:16px 0; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
+.card .k { font-size:.78rem; color:var(--muted); text-transform:uppercase; letter-spacing:.03em; }
+.card .v { font-size:1.35rem; font-weight:650; margin-top:4px; }
+.callouts { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:12px; }
+.callout { border-radius:10px; padding:12px 16px; font-size:.92rem; border:1px solid; }
+.callout.blue { background:#eef4fb; border-color:#cfe0f3; }
+.callout.green { background:#ecf7ef; border-color:#cdeed6; }
+.callout.amber { background:#fdf6e3; border-color:#f1e2b3; }
+.chart { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:8px; margin:12px 0; }
+.controls { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:10px 0; }
+.controls label { font-size:.88rem; color:var(--muted); }
+select, .seg button { font:inherit; padding:6px 10px; border:1px solid var(--line); border-radius:8px; background:#fff; }
+.seg { display:inline-flex; border-radius:8px; overflow:hidden; }
+.seg button { border-radius:0; cursor:pointer; }
+.seg button.on { background:var(--blue); color:#fff; border-color:var(--blue); }
+table.data { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line);
+             border-radius:10px; overflow:hidden; font-size:.85rem; margin:12px 0; }
+table.data th { background:#f0f3f7; text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); }
+table.data td { padding:7px 10px; border-bottom:1px solid #eceff3; white-space:nowrap; }
+table.data tr:last-child td { border-bottom:none; }
+.scroll { overflow-x:auto; }
+.gallery { display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:16px; }
+.gallery figure { margin:0; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px; }
+.gallery img { width:100%; height:auto; border-radius:6px; }
+.gallery figcaption { font-size:.85rem; color:var(--muted); margin-top:6px; }
+.inputs { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; }
+.inputs .row { margin:12px 0; }
+.inputs label.head { display:block; font-size:.85rem; font-weight:600; margin-bottom:4px; }
+input[type=range] { width:100%; }
+.zone { border-radius:8px; padding:10px 12px; font-weight:600; font-size:.95rem; margin-top:6px; }
+.zone.low { background:#fdecec; color:#9d1f1f; }
+.zone.mid { background:#ecf7ef; color:#1a6b31; }
+.zone.high { background:#fdf6e3; color:#8a5d00; }
+.riskcards { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; margin:12px 0; }
+.risk { background:var(--card); border:1px solid var(--line); border-left:5px solid var(--blue); border-radius:10px; padding:14px 16px; }
+.risk .k { font-size:.85rem; color:var(--muted); }
+.risk .v { font-size:1.5rem; font-weight:700; }
+.risk .b { font-size:.8rem; color:var(--muted); margin-top:2px; }
+.twocol { display:grid; grid-template-columns:340px 1fr; gap:18px; align-items:start; }
+@media (max-width:900px){ .twocol { grid-template-columns:1fr; } }
+footer { margin-top:44px; padding-top:16px; border-top:1px solid var(--line); font-size:.82rem; color:var(--muted); }
+a { color:var(--blue); }
+</style><script src="plotly.min.js"></script></head>
+<body>
+<header class="site"><div class="wrap" style="padding-bottom:0">
+<h1>Public-Use Fetal-Growth Benchmark</h1>
+<p>A reproducible record-level-derived NCHS aggregate-cell benchmark for
+birthweight-for-gestational-age deviations, birth-cohort infant mortality, and
+delivery-based fetal mortality. This page is a static, always-on build served by
+GitHub Pages: every number is read from the released audit tables, with no
+server and no start-up delay.</p>
+<nav class="tabs"><a href="index.html" class="active">Dashboard</a><a href="calculator.html">Risk calculator</a><a href="../index.html">Audit portal</a><a href="https://github.com/mubarsad012/public-use-fetal-growth-benchmark">GitHub repository</a><a href="https://public-use-fetal-growth-benchmark-mchf4ynlunqxyguja4viy3.streamlit.app/">Live app (mirror)</a></nav>
+</div></header>
+<div class="wrap">
+<div class="note">This dashboard summarizes <b>generated outputs</b> from the manuscript package.
+It is the always-on static build of the audit dashboard: identical audit tables and figures,
+served with no server-side runtime. A live mirror runs on Streamlit Community Cloud
+(see the navigation bar), which may briefly idle between visits.</div>
+<div class="cards"><div class="card"><div class="k">Raw natality records</div><div class="v">33,589,282</div></div><div class="card"><div class="k">Cohort denominator records</div><div class="v">29,950,846</div></div><div class="card"><div class="k">Cohort infant-death records</div><div class="v">143,079</div></div><div class="card"><div class="k">Fetal-death source records</div><div class="v">498,185</div></div></div>
+<h2>Headline findings</h2>
+
+<div class="callouts">
+<div class="callout blue"><b>Below empirical p10:</b> 3.445&times; higher birth-cohort infant
+mortality and 5.213&times; higher fetal mortality than the p10&ndash;p90 reference band.</div>
+<div class="callout amber"><b>Above-p90 endpoint asymmetry:</b> cohort infant RR 1.025 vs fetal
+RR 1.315. This is a descriptive endpoint-comparison signal, not a causal claim.</div>
+<div class="callout green"><b>BCA proxy validation:</b> temporal AUC matched the log-residual
+model (cohort infant 0.777 vs 0.777; fetal 0.879 vs 0.879).</div>
+<div class="callout blue"><b>Calibration:</b> highest BCA-predicted risk decile captured 52.6%
+of cohort infant deaths and 73.7% of fetal deaths in held-out years.</div>
+</div>
+<h2>Growth-zone mortality</h2>
+<p class="caption">Empirical growth zones with the p10&ndash;p90 band as reference. Toggle the endpoint.</p>
+<div class="controls"><span class="seg" id="zoneSeg">
+<button data-o="Cohort infant death" class="on">Cohort infant death</button>
+<button data-o="Fetal death">Fetal death</button></span></div>
+<div class="chart" id="zoneChart"></div>
+<div class="scroll"><table class="data" id="zoneTable"></table></div>
+<h2>Model benchmarks</h2>
+<p class="caption">In-sample aggregate-cell models and held-out temporal validation, both endpoints.</p>
+<div class="chart" id="aucChart"></div>
+<div class="scroll"><table class="data" id="modelTable"></table></div>
+<div class="chart" id="temporalChart"></div>
+<div class="scroll"><table class="data" id="temporalTable"></table></div>
+<h2>Mortality and density surfaces</h2>
+
+<div class="gallery">
+<figure><img src="../assets/live_birth_density.png" alt="Record-level singleton live-birth density surface">
+<figcaption>Live-birth density by gestational age and birthweight band.</figcaption></figure>
+<figure><img src="../assets/infant_mortality_surface.png" alt="Birth-cohort infant mortality surface">
+<figcaption>Record-level birth-cohort linked infant mortality surface, 2016&ndash;2023 cohorts.</figcaption></figure>
+<figure><img src="../assets/fetal_mortality_surface.png" alt="Delivery-based fetal mortality surface">
+<figcaption>Delivery-based fetal mortality surface, 2016&ndash;2024.</figcaption></figure>
+<figure><img src="../assets/growth_zone_rate_ratios.png" alt="Growth-zone rate ratios">
+<figcaption>Mortality rate ratios by empirical growth zone (p10&ndash;p90 reference).</figcaption></figure>
+</div>
+<h2>Source-to-analysis count flow</h2>
+<div class="scroll"><table class="data"><tr><th>stage</th><th>years</th><th>unit</th><th>rows or cells</th><th>natality records or births</th><th>linked denominator records or births</th><th>linked infant death records or weighted</th><th>fetal death records or deaths</th><th>fetal denominator observations</th></tr><tr><td>Raw source records</td><td>source-specific</td><td>records</td><td>63,884,468</td><td>33,589,282</td><td>29,633,197</td><td>163,804</td><td>498,185</td><td></td></tr><tr><td>Singleton valid natality rows</td><td>2016-2024</td><td>rows</td><td>32,448,118</td><td>32,448,118</td><td></td><td></td><td></td><td></td></tr><tr><td>Singleton valid linked denominator rows</td><td>2017-2024 period files</td><td>rows</td><td>28,644,762</td><td></td><td>28,644,762</td><td></td><td></td><td></td></tr><tr><td>Singleton valid linked infant-death rows</td><td>2017-2024 period files</td><td>rows / weighted deaths</td><td>141,354</td><td></td><td></td><td>142,632.4</td><td></td><td></td></tr><tr><td>Singleton valid cohort denominator rows</td><td>2016-2023 birth cohorts</td><td>rows</td><td>28,872,085</td><td></td><td>28,872,085</td><td></td><td></td><td></td></tr><tr><td>Singleton valid cohort infant-death rows</td><td>2016-2023 birth cohorts</td><td>rows / unweighted deaths</td><td>143,079</td><td></td><td></td><td>143,079</td><td></td><td></td></tr><tr><td>Singleton valid fetal-death rows</td><td>2014-2024</td><td>rows</td><td>222,075</td><td></td><td></td><td></td><td>222,075</td><td></td></tr><tr><td>Harmonized infant model-ready cells</td><td>2016-2023 birth cohorts</td><td>aggregate cells</td><td>15,314</td><td></td><td>28,872,085</td><td>143,077</td><td></td><td></td></tr><tr><td>Harmonized fetal model-ready cells</td><td>2016-2024</td><td>aggregate cells</td><td>19,101</td><td>32,448,118</td><td></td><td></td><td>179,027</td><td>32,627,145</td></tr><tr><td>Infant model-comparison cells</td><td>2016-2023 cohorts, 24-42 weeks</td><td>aggregate cells</td><td>6,111</td><td></td><td>28,750,979</td><td>99,253</td><td></td><td></td></tr><tr><td>Fetal model-comparison cells</td><td>2016-2024, 24-42 weeks</td><td>aggregate cells</td><td>7,007</td><td></td><td></td><td></td><td>96,602</td><td>32,419,577</td></tr></table></div>
+<h2>Provenance</h2>
+<p class="caption">Full audit trail, SHA-256 manifests, and regeneration commands are on the
+<a href="../index.html">audit portal</a> and in the
+<a href="https://github.com/mubarsad012/public-use-fetal-growth-benchmark">public repository</a>.</p>
+<footer>
+Generated deterministically from the released audit tables (<code>app_data/</code>)
+by <code>scripts/build_static_app.py</code>. Reported outcome data originate from
+public National Center for Health Statistics source files and deterministic
+analysis scripts; no simulated, invented, manually typed, or placeholder outcome
+values are used. The Binary Cellular Analysis (BCA) component is an
+equation-level, dimensionless biomass proxy benchmark — not a cell-count
+measurement, mechanistic proof, causal model, or clinical replacement for
+existing fetal-growth standards.
+</footer>
+</div>
+<script>const ZONE=[{"outcome":"Cohort infant death","growth_zone":"Above empirical p90","deaths":7350.0,"denominator":2347654.0,"rate_per_1000":3.1307850305027913,"rate_ratio_vs_p10_p90":1.0249924502329362,"rr_95ci_lower":1.000751587665601,"rr_95ci_upper":1.0498204909024607},{"outcome":"Cohort infant death","growth_zone":"Below empirical p10","deaths":23821.0,"denominator":2263899.0,"rate_per_1000":10.522112514736744,"rate_ratio_vs_p10_p90":3.444850343613217,"rr_95ci_lower":3.395128779098553,"rr_95ci_upper":3.495300079027615},{"outcome":"Cohort infant death","growth_zone":"Empirical p10-p90","deaths":73931.0,"denominator":24204382.0,"rate_per_1000":3.0544469179175904,"rate_ratio_vs_p10_p90":1.0,"rr_95ci_lower":1.0,"rr_95ci_upper":1.0},{"outcome":"Fetal death","growth_zone":"Above empirical p90","deaths":8581.0,"denominator":2641083.0,"rate_per_1000":3.2490459406236,"rate_ratio_vs_p10_p90":1.3145365593452214,"rr_95ci_lower":1.2853813783694137,"rr_95ci_upper":1.3443530417775744},{"outcome":"Fetal death","growth_zone":"Below empirical p10","deaths":33106.0,"denominator":2569428.0,"rate_per_1000":12.884579758607753,"rate_ratio_vs_p10_p90":5.212992199561972,"rr_95ci_lower":5.145196641213665,"rr_95ci_upper":5.281681064435232},{"outcome":"Fetal death","growth_zone":"Empirical p10-p90","deaths":67449.0,"denominator":27289296.0,"rate_per_1000":2.471628436292384,"rate_ratio_vs_p10_p90":1.0,"rr_95ci_lower":1.0,"rr_95ci_upper":1.0}];const MODELCMP=[{"outcome":"Cohort infant death","model":"GA only","year_fixed_effects":"No","n_cells":6111,"events":99253.0,"denominator":28750979.0,"aic":959671.5722151105,"brier":3.4846219758612917e-05,"weighted_auc":0.7469250074118464,"pseudo_r2_deviance":0.8161602974152405},{"outcome":"Cohort infant death","model":"GA + p10/p90","year_fixed_effects":"No","n_cells":6111,"events":99253.0,"denominator":28750979.0,"aic":942163.3922711676,"brier":2.263617751045411e-05,"weighted_auc":0.7722434128489076,"pseudo_r2_deviance":0.8972049651334791},{"outcome":"Cohort infant death","model":"GA + log residual","year_fixed_effects":"No","n_cells":6111,"events":99253.0,"denominator":28750979.0,"aic":936381.1962230508,"brier":2.61985332880436e-05,"weighted_auc":0.7803795823800808,"pseudo_r2_deviance":0.9239613510391407},{"outcome":"Cohort infant death","model":"GA + BCA residual","year_fixed_effects":"No","n_cells":6111,"events":99253.0,"denominator":28750979.0,"aic":935988.0168741343,"brier":2.5759668401641284e-05,"weighted_auc":0.7802475105994489,"pseudo_r2_deviance":0.9257807390886297},{"outcome":"Cohort infant death","model":"GA + BW surface","year_fixed_effects":"No","n_cells":6111,"events":99253.0,"denominator":28750979.0,"aic":931910.9933863105,"brier":2.145689070367125e-05,"weighted_auc":0.7821598633966751,"pseudo_r2_deviance":0.9446559079086194},{"outcome":"Fetal death","model":"GA only","year_fixed_effects":"No","n_cells":7007,"events":96602.0,"denominator":32419577.0,"aic":815565.2365291032,"brier":9.052231590295424e-05,"weighted_auc":0.8675331245097941,"pseudo_r2_deviance":0.854111612428965},{"outcome":"Fetal death","model":"GA + p10/p90","year_fixed_effects":"No","n_cells":7007,"events":96602.0,"denominator":32419577.0,"aic":792927.0433142742,"brier":4.4943168736639e-05,"weighted_auc":0.8796337092965161,"pseudo_r2_deviance":0.913496981386038},{"outcome":"Fetal death","model":"GA + log residual","year_fixed_effects":"No","n_cells":7007,"events":96602.0,"denominator":32419577.0,"aic":780655.6791877667,"brier":2.0433219897250588e-05,"weighted_auc":0.8839621463813102,"pseudo_r2_deviance":0.9456791606911495},{"outcome":"Fetal death","model":"GA + BCA residual","year_fixed_effects":"No","n_cells":7007,"events":96602.0,"denominator":32419577.0,"aic":780570.6166060902,"brier":1.93404327239324e-05,"weighted_auc":0.8838152571143871,"pseudo_r2_deviance":0.9459022409638436},{"outcome":"Fetal death","model":"GA + BW surface","year_fixed_effects":"No","n_cells":7007,"events":96602.0,"denominator":32419577.0,"aic":781015.1810094239,"brier":4.122316688633552e-05,"weighted_auc":0.8869986476578727,"pseudo_r2_deviance":0.9447415968141532}];const TEMPORAL=[{"validation_design":"Primary all-year expected-size curves","outcome":"Cohort infant death","model":"GA only","train_years":"2016-2020","validation_years":"2021-2023","train_cells":3836,"validation_cells":2275,"train_events":62346.0,"validation_events":36907.0,"validation_denominator":10528038.0,"validation_brier":3.448067710269403e-05,"validation_weighted_auc":0.7458675717628059,"validation_neg2_log_likelihood":426984.0544817161},{"validation_design":"Primary all-year expected-size curves","outcome":"Cohort infant death","model":"GA + p10/p90","train_years":"2016-2020","validation_years":"2021-2023","train_cells":3836,"validation_cells":2275,"train_events":62346.0,"validation_events":36907.0,"validation_denominator":10528038.0,"validation_brier":2.1343443937671745e-05,"validation_weighted_auc":0.76927718614888,"validation_neg2_log_likelihood":420644.32977084676},{"validation_design":"Primary all-year expected-size curves","outcome":"Cohort infant death","model":"GA + log residual","train_years":"2016-2020","validation_years":"2021-2023","train_cells":3836,"validation_cells":2275,"train_events":62346.0,"validation_events":36907.0,"validation_denominator":10528038.0,"validation_brier":2.6993591986757805e-05,"validation_weighted_auc":0.7768685794979062,"validation_neg2_log_likelihood":418700.7856615536},{"validation_design":"Primary all-year expected-size curves","outcome":"Cohort infant death","model":"GA + BCA residual","train_years":"2016-2020","validation_years":"2021-2023","train_cells":3836,"validation_cells":2275,"train_events":62346.0,"validation_events":36907.0,"validation_denominator":10528038.0,"validation_brier":2.6814559541715754e-05,"validation_weighted_auc":0.7767726542093742,"validation_neg2_log_likelihood":418569.93652488454},{"validation_design":"Primary all-year expected-size curves","outcome":"Cohort infant death","model":"GA + BW surface","train_years":"2016-2020","validation_years":"2021-2023","train_cells":3836,"validation_cells":2275,"train_events":62346.0,"validation_events":36907.0,"validation_denominator":10528038.0,"validation_brier":2.1259372018550837e-05,"validation_weighted_auc":0.7785287752198407,"validation_neg2_log_likelihood":417170.9813107975},{"validation_design":"Primary all-year expected-size curves","outcome":"Fetal death","model":"GA only","train_years":"2016-2021","validation_years":"2022-2024","train_cells":4692,"validation_cells":2315,"train_events":66496.0,"validation_events":30106.0,"validation_denominator":10550282.0,"validation_brier":7.270989286320031e-05,"validation_weighted_auc":0.8638381305616432,"validation_neg2_log_likelihood":311840.81801075453},{"validation_design":"Primary all-year expected-size curves","outcome":"Fetal death","model":"GA + p10/p90","train_years":"2016-2021","validation_years":"2022-2024","train_cells":4692,"validation_cells":2315,"train_events":66496.0,"validation_events":30106.0,"validation_denominator":10550282.0,"validation_brier":3.984199244789641e-05,"validation_weighted_auc":0.8754853484333354,"validation_neg2_log_likelihood":305936.5859772821},{"validation_design":"Primary all-year expected-size curves","outcome":"Fetal death","model":"GA + log residual","train_years":"2016-2021","validation_years":"2022-2024","train_cells":4692,"validation_cells":2315,"train_events":66496.0,"validation_events":30106.0,"validation_denominator":10550282.0,"validation_brier":2.429593590587372e-05,"validation_weighted_auc":0.8791393791504296,"validation_neg2_log_likelihood":302707.003078384},{"validation_design":"Primary all-year expected-size curves","outcome":"Fetal death","model":"GA + BCA residual","train_years":"2016-2021","validation_years":"2022-2024","train_cells":4692,"validation_cells":2315,"train_events":66496.0,"validation_events":30106.0,"validation_denominator":10550282.0,"validation_brier":2.3327132532374454e-05,"validation_weighted_auc":0.8789834464899793,"validation_neg2_log_likelihood":302756.03311473713},{"validation_design":"Primary all-year expected-size curves","outcome":"Fetal death","model":"GA + BW surface","train_years":"2016-2021","validation_years":"2022-2024","train_cells":4692,"validation_cells":2315,"train_events":66496.0,"validation_events":30106.0,"validation_denominator":10550282.0,"validation_brier":3.532020751274298e-05,"validation_weighted_auc":0.8824318870882668,"validation_neg2_log_likelihood":302285.39028122084}];</script>
+<script>
+const ZONE_ORDER = ["Below empirical p10", "Empirical p10-p90", "Above empirical p90"];
+const OUTCOMES = ["Cohort infant death", "Fetal death"];
+const PLOTCFG = {displaylogo:false, responsive:true, modeBarButtonsToRemove:["select2d","lasso2d"]};
+
+function fmt(x, d){ return (x===null||x===undefined||x==="") ? "" : Number(x).toLocaleString("en-US",{maximumFractionDigits:d,minimumFractionDigits:d}); }
+function fmtInt(x){ return Number(x).toLocaleString("en-US",{maximumFractionDigits:0}); }
+
+function drawZone(outcome){
+  const rows = ZONE_ORDER.map(z => ZONE.find(r => r.outcome===outcome && r.growth_zone===z)).filter(Boolean);
+  const rr = rows.map(r=>r.rate_ratio_vs_p10_p90);
+  Plotly.newPlot("zoneChart", [{
+    type:"bar", x:rows.map(r=>r.growth_zone), y:rr,
+    error_y:{type:"data", symmetric:false,
+      array:rows.map(r=>r.rr_95ci_upper-r.rate_ratio_vs_p10_p90),
+      arrayminus:rows.map(r=>r.rate_ratio_vs_p10_p90-r.rr_95ci_lower)},
+    marker:{color:["#c0392b","#5b6675","#b8860b"]},
+    customdata:rows.map(r=>[fmt(r.rate_per_1000,3), fmtInt(r.deaths), fmtInt(r.denominator)]),
+    hovertemplate:"%{x}<br>RR %{y:.3f}<br>rate %{customdata[0]}/1,000<br>deaths %{customdata[1]}<br>denominator %{customdata[2]}<extra></extra>"
+  }], {title:{text:outcome+" — rate ratio vs p10–p90 (95% CI)", font:{size:15}},
+       yaxis:{title:"Rate ratio"}, margin:{t:48,b:60,l:60,r:20}, height:380}, PLOTCFG);
+  document.getElementById("zoneTable").innerHTML =
+    "<tr><th>Growth zone</th><th>Deaths</th><th>Denominator</th><th>Rate /1,000</th><th>RR (95% CI)</th></tr>" +
+    rows.map(r=>`<tr><td>${r.growth_zone}</td><td>${fmtInt(r.deaths)}</td><td>${fmtInt(r.denominator)}</td>`+
+      `<td>${fmt(r.rate_per_1000,3)}</td><td>${fmt(r.rate_ratio_vs_p10_p90,3)} (${fmt(r.rr_95ci_lower,3)}–${fmt(r.rr_95ci_upper,3)})</td></tr>`).join("");
+  document.querySelectorAll("#zoneSeg button").forEach(b=>b.classList.toggle("on", b.dataset.o===outcome));
+}
+
+function groupedAUC(divId, rows, yKey, title){
+  const models = [...new Set(rows.map(r=>r.model))];
+  const traces = OUTCOMES.map(o=>({
+    type:"bar", name:o,
+    x:models, y:models.map(m=>{ const r=rows.find(q=>q.outcome===o&&q.model===m); return r?r[yKey]:null; }),
+    hovertemplate:"%{x}<br>"+o+": %{y:.3f}<extra></extra>"
+  }));
+  Plotly.newPlot(divId, traces, {barmode:"group", title:{text:title, font:{size:15}},
+    yaxis:{title:"Weighted AUC", range:[0.7,0.95]}, margin:{t:48,b:90,l:60,r:20}, height:400,
+    legend:{orientation:"h", y:-0.35}}, PLOTCFG);
+}
+
+function tableFrom(divId, rows, cols, digits){
+  const el = document.getElementById(divId);
+  el.innerHTML = "<tr>" + cols.map(c=>`<th>${c.replace(/_/g," ")}</th>`).join("") + "</tr>" +
+    rows.map(r=>"<tr>"+cols.map(c=>{
+      const v=r[c];
+      if (typeof v === "number") return `<td>${Number.isInteger(v)&&Math.abs(v)>=1000?fmtInt(v):fmt(v,digits[c]!==undefined?digits[c]:3)}</td>`;
+      return `<td>${v}</td>`;
+    }).join("")+"</tr>").join("");
+}
+
+drawZone("Cohort infant death");
+document.querySelectorAll("#zoneSeg button").forEach(b=>b.addEventListener("click",()=>drawZone(b.dataset.o)));
+groupedAUC("aucChart", MODELCMP, "weighted_auc", "In-sample weighted AUC by model");
+groupedAUC("temporalChart", TEMPORAL, "validation_weighted_auc", "Held-out temporal validation weighted AUC by model");
+tableFrom("modelTable", MODELCMP, Object.keys(MODELCMP[0]||{}), {aic:1, brier:8, weighted_auc:3, pseudo_r2_deviance:3});
+tableFrom("temporalTable", TEMPORAL, Object.keys(TEMPORAL[0]||{}), {validation_brier:8, validation_weighted_auc:3, validation_neg2_log_likelihood:1});
+</script>
+</body></html>

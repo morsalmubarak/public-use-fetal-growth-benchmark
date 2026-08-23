@@ -3,14 +3,6 @@ message: "If you use this repository, please cite the manuscript and repository 
 title: "Record-Level-Derived Public-Data Benchmark of Birthweight-for-Gestational-Age Deviations for Fetal and Birth-Cohort Linked Infant Mortality Risk"
 version: "2026.06.09"
 date-released: "2026-06-09"
-doi: "10.5281/zenodo.0000000"
-identifiers:
-  - type: doi
-    value: "10.5281/zenodo.0000000"
-    description: "Concept DOI for all versions (replace with the Zenodo concept DOI on archival)"
-  - type: doi
-    value: "10.5281/zenodo.0000001"
-    description: "Version DOI for this release (replace with the Zenodo version DOI on archival)"
 authors:
   - family-names: "Mubarak"
     given-names: "Morsal"

@@ -20,6 +20,7 @@ INCLUDE_DIRS = [
     ".github",
     "app_assets",
     "app_data",
+    "docs/app",
     "docs/assets",
     "manuscript",
     "pages",

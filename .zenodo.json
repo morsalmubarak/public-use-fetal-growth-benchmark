@@ -1,0 +1,36 @@
+{
+  "title": "Public-Use Fetal-Growth Benchmark: a reproducible aggregate-cell benchmark of birthweight-for-gestational-age deviations against infant and fetal mortality (United States, 2016-2024)",
+  "description": "<p>Reproducible public-data benchmark comparing birthweight-for-gestational-age deviation metrics against birth-cohort linked infant mortality and delivery-based fetal mortality surfaces, built from public National Center for Health Statistics (NCHS) natality, linked birth/infant-death, and fetal-death files with CDC WONDER exports and public fetal-growth standards as cross-checks.</p><p>This archive contains the complete analysis code and deterministic pipeline, the manuscript and supplementary information, processed audit tables used by the public dashboard, the provenance and audit trail, and the SHA-256 release manifest. Large raw public-use source files are not redistributed; they are downloadable from NCHS via the documented source manifest and regenerated locally by the released scripts.</p><p>Design note: the analysis is a cross-sectional, ecological (aggregate-cell) study of routinely collected vital-statistics records. Reported associations are population-level and descriptive; they do not support individual-level prediction or causal inference.</p>",
+  "upload_type": "software",
+  "license": "mit",
+  "access_right": "open",
+  "creators": [
+    {
+      "name": "Mubarak, Morsal"
+    }
+  ],
+  "keywords": [
+    "fetal growth",
+    "birthweight-for-gestational-age",
+    "small-for-gestational-age",
+    "infant mortality",
+    "fetal mortality",
+    "vital statistics",
+    "NCHS",
+    "reproducible research",
+    "ecological study",
+    "open data"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/mubarsad012/public-use-fetal-growth-benchmark",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://mubarsad012.github.io/public-use-fetal-growth-benchmark/",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    }
+  ]
+}

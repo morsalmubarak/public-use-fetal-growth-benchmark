@@ -9,7 +9,7 @@ Cohort infant death,bmi_group,Normal,1.0,3.9557352617896417
 Cohort infant death,diabetes,Pregestational diabetes,2.2015778786831257,10.980631386304712
 Cohort infant death,diabetes,No diabetes,1.0,4.987618876727077
 Cohort infant death,diabetes,Gestational diabetes,0.6999102454309963,3.490885552126319
-Cohort infant death,hypertension,Prep pregnancy hypertension,1.9694296327460157,9.41267449531211
+Cohort infant death,hypertension,Pre-pregnancy hypertension,1.9694296327460157,9.41267449531211
 Cohort infant death,hypertension,Gestational hypertension,1.1133029705685085,5.320910329765937
 Cohort infant death,hypertension,No hypertension,1.0,4.779391118527971
 Cohort infant death,race_hisp,Other,2.543921565091496,10.207984792343623
@@ -31,7 +31,7 @@ Fetal death,bmi_group,Normal,1.0,3.8892586883001
 Fetal death,diabetes,Pregestational diabetes,3.852128816344906,19.922688930721808
 Fetal death,diabetes,No diabetes,1.0,5.171864670305979
 Fetal death,diabetes,Gestational diabetes,0.6373228300462399,3.29614742829557
-Fetal death,hypertension,Prep pregnancy hypertension,2.662460921716528,13.348135587320453
+Fetal death,hypertension,Pre-pregnancy hypertension,2.662460921716528,13.348135587320453
 Fetal death,hypertension,No hypertension,1.0,5.013457842121007
 Fetal death,hypertension,Gestational hypertension,0.8982142768629131,4.503159410243422
 Fetal death,race_hisp,Other,4.467386237198494,20.216534117489807

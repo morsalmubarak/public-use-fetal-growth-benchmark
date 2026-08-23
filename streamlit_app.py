@@ -74,8 +74,8 @@ st.subheader("Headline findings")
 left, right = st.columns(2)
 with left:
     st.info(
-        "**Below empirical p10:** 3.45× higher birth-cohort infant mortality and "
-        "5.21× higher fetal mortality than the p10–p90 reference band."
+        "**Below empirical p10:** 3.445× higher birth-cohort infant mortality and "
+        "5.213× higher fetal mortality than the p10–p90 reference band."
     )
     st.success(
         "**BCA proxy validation:** temporal AUC matched the log-residual model "
