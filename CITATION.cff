@@ -1,13 +1,21 @@
 cff-version: 1.2.0
 message: "If you use this repository, please cite the manuscript and repository release."
 title: "Record-Level-Derived Public-Data Benchmark of Birthweight-for-Gestational-Age Deviations for Fetal and Birth-Cohort Linked Infant Mortality Risk"
-version: "2026.06.09"
-date-released: "2026-06-09"
+version: "v1.1.0"
+date-released: "2026-08-23"
 authors:
   - family-names: "Mubarak"
     given-names: "Morsal"
+doi: "10.5281/zenodo.21894038"
 repository-code: "https://github.com/mubarsad012/public-use-fetal-growth-benchmark"
-url: "https://github.com/mubarsad012/public-use-fetal-growth-benchmark"
+url: "https://mubarsad012.github.io/public-use-fetal-growth-benchmark/"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.21894038"
+    description: "Concept DOI (all versions; resolves to the latest release)"
+  - type: doi
+    value: "10.5281/zenodo.21894039"
+    description: "Version DOI for release v1.0.0"
 preferred-citation:
   type: article
   title: "A Reproducible Public-Data Benchmark of Birthweight-for-Gestational-Age Deviations and Infant/Fetal Mortality Risk"

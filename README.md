@@ -1,5 +1,7 @@
 # Public-Use Fetal-Growth Benchmark
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21894038.svg)](https://doi.org/10.5281/zenodo.21894038)
+
 This repository contains a reproducible public-data benchmark for comparing
 birthweight-for-gestational-age deviation metrics against fetal and
 birth-cohort linked infant mortality surfaces. The project uses public National
@@ -159,6 +161,7 @@ python3 scripts/verify_final_packages.py
 | GitHub Pages audit portal | https://mubarsad012.github.io/public-use-fetal-growth-benchmark/ |
 | Always-on interactive dashboard + risk calculator (static) | https://mubarsad012.github.io/public-use-fetal-growth-benchmark/app/ |
 | Streamlit dashboard | https://public-use-fetal-growth-benchmark-mchf4ynlunqxyguja4viy3.streamlit.app/ |
+| Archived release (Zenodo concept DOI) | https://doi.org/10.5281/zenodo.21894038 |
 
 After deployment, record actual URLs and commit SHAs in
 `docs/provenance/deployment_receipts_template.md`.

@@ -5,5 +5,6 @@
   "manuscript_pdf": "https://mubarsad012.github.io/public-use-fetal-growth-benchmark/manuscript/manuscript.pdf",
   "static_app": "https://mubarsad012.github.io/public-use-fetal-growth-benchmark/app/",
   "static_calculator": "https://mubarsad012.github.io/public-use-fetal-growth-benchmark/app/calculator.html",
-  "supplement_pdf": "https://mubarsad012.github.io/public-use-fetal-growth-benchmark/manuscript/supplement.pdf"
+  "supplement_pdf": "https://mubarsad012.github.io/public-use-fetal-growth-benchmark/manuscript/supplement.pdf",
+  "zenodo_concept_doi": "https://doi.org/10.5281/zenodo.21894038"
 }

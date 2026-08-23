@@ -31,6 +31,13 @@
       "identifier": "https://mubarsad012.github.io/public-use-fetal-growth-benchmark/",
       "relation": "isDocumentedBy",
       "scheme": "url"
+    },
+    {
+      "identifier": "https://mubarsad012.github.io/public-use-fetal-growth-benchmark/app/",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
     }
-  ]
+  ],
+  "version": "v1.1.0",
+  "notes": "This release archives the revision submitted to Scientific Reports: it adds the race-adjusted growth-zone sensitivity analysis, the item-by-item STROBE/RECORD checklist, the formal endpoint-interaction and bootstrap AUC tests, the compiled manuscript and supplement PDFs, and an always-on static build of the interactive dashboard and calibrated risk calculator served from GitHub Pages."
 }
