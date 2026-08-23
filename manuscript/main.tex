@@ -6,13 +6,18 @@
 \usepackage{longtable}
 \usepackage{array}
 \usepackage{caption}
+% --- long-URL line breaking (belt and braces; order matters) ---
+% 'hyphens' must reach the url package BEFORE hyperref loads it.
+\PassOptionsToPackage{hyphens}{url}
 \usepackage{hyperref}
-\usepackage{xurl}
+\usepackage{xurl}                    % permit breaks anywhere inside a \url
+\Urlmuskip=0mu plus 1mu\relax        % stretchable glue between URL characters
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage{setspace}
 \usepackage{authblk}
 
 \hypersetup{colorlinks=true, linkcolor=blue, citecolor=blue, urlcolor=blue}
+\setlength{\emergencystretch}{3em}   % last-resort stretch so lines never overrun
 
 \title{A Reproducible Public-Data Benchmark of Birthweight-for-Gestational-Age Deviations and Infant/Fetal Mortality Risk: A Cross-Sectional Ecological Analysis of United States Vital Statistics, 2016--2024}
 \author[1]{Morsal Mubarak}

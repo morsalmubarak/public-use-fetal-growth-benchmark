@@ -5,8 +5,13 @@
 \usepackage{booktabs}
 \usepackage{longtable}
 \usepackage{array}
+% --- long-URL line breaking (belt and braces; order matters) ---
+% 'hyphens' must reach the url package BEFORE hyperref loads it.
+\PassOptionsToPackage{hyphens}{url}
 \usepackage{hyperref}
-\usepackage{xurl}
+\usepackage{xurl}                    % permit breaks anywhere inside a \url
+\Urlmuskip=0mu plus 1mu\relax        % stretchable glue between URL characters
+\setlength{\emergencystretch}{3em}
 \usepackage[numbers,sort&compress]{natbib}
 
 \title{Supplementary Data Files For The Expanded Public-Data Fetal Growth Analysis}
