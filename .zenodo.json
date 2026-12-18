@@ -23,17 +23,17 @@
   ],
   "related_identifiers": [
     {
-      "identifier": "https://github.com/mubarsad012/public-use-fetal-growth-benchmark",
+      "identifier": "https://github.com/morsalmubarak/public-use-fetal-growth-benchmark",
       "relation": "isSupplementTo",
       "scheme": "url"
     },
     {
-      "identifier": "https://mubarsad012.github.io/public-use-fetal-growth-benchmark/",
+      "identifier": "https://morsalmubarak.github.io/public-use-fetal-growth-benchmark/",
       "relation": "isDocumentedBy",
       "scheme": "url"
     },
     {
-      "identifier": "https://mubarsad012.github.io/public-use-fetal-growth-benchmark/app/",
+      "identifier": "https://morsalmubarak.github.io/public-use-fetal-growth-benchmark/app/",
       "relation": "isDocumentedBy",
       "scheme": "url"
     }

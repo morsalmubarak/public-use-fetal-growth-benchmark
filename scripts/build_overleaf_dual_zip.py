@@ -38,7 +38,7 @@ Notes
 - Compile main.tex with pdfLaTeX + BibTeX.
 
 Author: Morsal Mubarak
-Repository: https://github.com/mubarsad012/public-use-fetal-growth-benchmark
+Repository: https://github.com/morsalmubarak/public-use-fetal-growth-benchmark
 """
 
 

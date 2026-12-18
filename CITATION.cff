@@ -7,8 +7,8 @@ authors:
   - family-names: "Mubarak"
     given-names: "Morsal"
 doi: "10.5281/zenodo.21894038"
-repository-code: "https://github.com/mubarsad012/public-use-fetal-growth-benchmark"
-url: "https://mubarsad012.github.io/public-use-fetal-growth-benchmark/"
+repository-code: "https://github.com/morsalmubarak/public-use-fetal-growth-benchmark"
+url: "https://morsalmubarak.github.io/public-use-fetal-growth-benchmark/"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.21894038"
